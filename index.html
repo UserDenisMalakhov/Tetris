@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тетрис</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div>
+        <p class="eyebrow">аркада</p>
+        <h1>Тетрис</h1>
+      </div>
+      <button type="button" id="sound" aria-pressed="true">Звук: вкл</button>
+    </header>
+
+    <div class="game">
+      <section class="panel help">
+        <h2>Управление</h2>
+        <ul class="keys">
+          <li><span>← →</span> движение</li>
+          <li><span>↓</span> мягкий сброс</li>
+          <li><span>↑ / X</span> поворот</li>
+          <li><span>Z</span> поворот назад</li>
+          <li><span>Пробел</span> вниз до упора</li>
+          <li><span>C</span> запас</li>
+          <li><span>P / Esc</span> пауза</li>
+          <li><span>M</span> звук</li>
+        </ul>
+        <p class="note">Рекорд хранится в этом браузере. Каждые 10 линий скорость растёт.</p>
+      </section>
+
+      <section class="stage">
+        <canvas id="board" width="300" height="600" aria-label="Игровое поле"></canvas>
+        <div id="toast" role="status"></div>
+        <div id="overlay">
+          <p class="eyebrow" id="ov-kicker"></p>
+          <h2 id="ov-title"></h2>
+          <p id="ov-text"></p>
+          <div class="ov-actions">
+            <button type="button" id="ov-primary"></button>
+            <button type="button" id="ov-secondary" hidden></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel stats">
+        <h2>Дальше</h2>
+        <canvas id="next" width="132" height="288" aria-label="Следующие фигуры"></canvas>
+
+        <h2 class="hold-title">Запас</h2>
+        <canvas id="hold" width="132" height="96" aria-label="Фигура в запасе"></canvas>
+
+        <dl class="meters">
+          <div><dt>Счёт</dt><dd id="score">0</dd></div>
+          <div><dt>Линии</dt><dd id="lines">0</dd></div>
+          <div><dt>Уровень</dt><dd id="level">1</dd></div>
+          <div><dt>До уровня</dt><dd id="tonext">10</dd></div>
+          <div><dt>Рекорд</dt><dd id="best">0</dd></div>
+        </dl>
+
+        <div class="side-actions">
+          <button type="button" id="restart">Заново</button>
+          <button type="button" id="pause" data-action="pause">Пауза</button>
+        </div>
+      </section>
+    </div>
+
+    <div class="pad" id="pad">
+      <button type="button" data-action="left">Влево</button>
+      <button type="button" data-action="right">Вправо</button>
+      <button type="button" data-action="down">Вниз</button>
+      <button type="button" data-action="ccw">↺ Влево</button>
+      <button type="button" data-action="rotate">Поворот</button>
+      <button type="button" data-action="drop">Сброс</button>
+      <button type="button" data-action="hold">Запас</button>
+      <button type="button" data-action="pause">Пауза</button>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

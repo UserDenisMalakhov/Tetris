@@ -1,0 +1,25 @@
+# macOS системные файлы
+.DS_Store
+
+# Python / Jupyter
+*.ipynb
+*.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Логи
+*.log
+
+# Архивы и бинарные файлы
+*.zip
+*.spec
+
+# Yandex Disk
+Yandex.Disk-*/
+Yandex.Disk.*/
+
+# Прочие временные файлы
+Untitled*
+output.txt
+products.txt
+bot.log
